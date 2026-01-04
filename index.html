@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyGrid</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-cloud-sun"></i>SkyGrid</h1>
+            <p>Get real-time weather information for any city worldwide</p>
+            <div class="sample-cities">
+                <button class="sample-city" data-city="New York">New York</button>
+                <button class="sample-city" data-city="London">London</button>
+                <button class="sample-city" data-city="Tokyo">Tokyo</button>
+                <button class="sample-city" data-city="Sydney">Sydney</button>
+                <button class="sample-city" data-city="Paris">Paris</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            placeholder="Enter city name (e.g., London, Tokyo, New York)" 
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="weather-section">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+
+                <div class="error-message" id="errorMessage">
+                    City not found. Please try again.
+                </div>
+
+                <div class="weather-display" id="weatherDisplay">
+                    <div class="weather-header">
+                        <div class="city-info">
+                            <h2 id="cityName">--</h2>
+                            <p id="currentDate">--</p>
+                        </div>
+                        <div class="unit-toggle">
+                            <button id="unitToggle" data-unit="metric">°C / °F</button>
+                        </div>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="weather-icon" id="weatherIcon"></div>
+                        <div class="temperature-info">
+                            <div class="temperature">
+                                <span id="temperature">--</span>
+                                <span id="temperatureUnit">°C</span>
+                            </div>
+                            <div class="weather-condition">
+                                <span id="weatherDescription">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h3>Feels Like</h3>
+                                <p id="feelsLike">--<span class="unit">°C</span></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h3>Humidity</h3>
+                                <p id="humidity">--<span class="unit">%</span></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h3>Wind Speed</h3>
+                                <p id="windSpeed">--<span class="unit">m/s</span></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-compress-alt"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h3>Pressure</h3>
+                                <p id="pressure">--<span class="unit">hPa</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
